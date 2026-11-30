@@ -1,1 +1,1 @@
-# mlc
+# MLC Ligand Diffusion Project
