@@ -1,0 +1,22 @@
+# Cooke 3-bead lipid: head, tail1, tail2
+
+3 atoms
+3 bonds
+
+Coords
+
+1 0.0 0.0 0.0
+2 0.0 0.0 0.95
+3 0.0 0.0 1.95
+
+Types
+
+1 1
+2 2
+3 2
+
+Bonds
+
+1 1 1 2
+2 2 2 3
+3 3 1 3
