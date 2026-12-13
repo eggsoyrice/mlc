@@ -1,0 +1,75 @@
+ligand,kind,pKa,source
+Butane,neutral,,curated nominal neutral form; near physiological pH
+Pentane,neutral,,curated nominal neutral form; near physiological pH
+Hexane,neutral,,curated nominal neutral form; near physiological pH
+Heptane,neutral,,curated nominal neutral form; near physiological pH
+Octane,neutral,,curated nominal neutral form; near physiological pH
+Cyclohexane,neutral,,curated nominal neutral form; near physiological pH
+Methanol,neutral,,curated nominal neutral form; near physiological pH
+Ethanol,neutral,,curated nominal neutral form; near physiological pH
+1-Propanol,neutral,,curated nominal neutral form; near physiological pH
+2-Propanol,neutral,,curated nominal neutral form; near physiological pH
+1-Butanol,neutral,,curated nominal neutral form; near physiological pH
+1-Pentanol,neutral,,curated nominal neutral form; near physiological pH
+1-Hexanol,neutral,,curated nominal neutral form; near physiological pH
+Octanol,neutral,,curated nominal neutral form; near physiological pH
+Ethylene glycol,neutral,,curated nominal neutral form; near physiological pH
+Propylene glycol,neutral,,curated nominal neutral form; near physiological pH
+"1,3-Propanediol",neutral,,curated nominal neutral form; near physiological pH
+"1,4-Butanediol",neutral,,curated nominal neutral form; near physiological pH
+Glycerol,neutral,,curated nominal neutral form; near physiological pH
+Benzene,neutral,,curated nominal neutral form; near physiological pH
+Toluene,neutral,,curated nominal neutral form; near physiological pH
+Ethylbenzene,neutral,,curated nominal neutral form; near physiological pH
+Phenol,unknown,,no unique database match or override
+Anisole,neutral,,curated nominal neutral form; near physiological pH
+Aniline,unknown,,no unique database match or override
+Benzyl alcohol,neutral,,curated nominal neutral form; near physiological pH
+Catechol,unknown,,no unique database match or override
+Dimethyl ether,neutral,,curated nominal neutral form; near physiological pH
+Diethyl ether,neutral,,curated nominal neutral form; near physiological pH
+Tetrahydrofuran,neutral,,curated nominal neutral form; near physiological pH
+"1,4-Dioxane",neutral,,curated nominal neutral form; near physiological pH
+Acetaldehyde,neutral,,curated nominal neutral form; near physiological pH
+Acetone,neutral,,curated nominal neutral form; near physiological pH
+2-Butanone,neutral,,curated nominal neutral form; near physiological pH
+Cyclohexanone,neutral,,curated nominal neutral form; near physiological pH
+Benzaldehyde,neutral,,curated nominal neutral form; near physiological pH
+Methyl acetate,neutral,,curated nominal neutral form; near physiological pH
+Ethyl acetate,neutral,,curated nominal neutral form; near physiological pH
+Methyl propionate,neutral,,curated nominal neutral form; near physiological pH
+Methyl benzoate,neutral,,curated nominal neutral form; near physiological pH
+Acetamide,neutral,,curated nominal neutral form; near physiological pH
+N-Methylacetamide,neutral,,curated nominal neutral form; near physiological pH
+"N,N-Dimethylacetamide",neutral,,curated nominal neutral form; near physiological pH
+"N,N-Dimethylformamide",neutral,,curated nominal neutral form; near physiological pH
+Benzamide,neutral,,curated nominal neutral form; near physiological pH
+2-Pyrrolidone,neutral,,curated nominal neutral form; near physiological pH
+Acetonitrile,neutral,,curated nominal neutral form; near physiological pH
+Propionitrile,neutral,,curated nominal neutral form; near physiological pH
+Benzonitrile,neutral,,curated nominal neutral form; near physiological pH
+Acetic acid,unknown,,no unique database match or override
+Propionic acid,unknown,,no unique database match or override
+Butyric acid,unknown,,no unique database match or override
+Benzoic acid,unknown,,no unique database match or override
+Ethylamine,unknown,,no unique database match or override
+Diethylamine,unknown,,no unique database match or override
+Triethylamine,unknown,,no unique database match or override
+Pyridine,unknown,,no unique database match or override
+Piperidine,unknown,,no unique database match or override
+Ethanethiol,unknown,,no unique database match or override
+Dimethyl sulfide,neutral,,curated nominal neutral form; near physiological pH
+Dimethyl sulfoxide,neutral,,curated nominal neutral form; near physiological pH
+Sulfolane,neutral,,curated nominal neutral form; near physiological pH
+Fluorobenzene,neutral,,curated nominal neutral form; near physiological pH
+Chlorobenzene,neutral,,curated nominal neutral form; near physiological pH
+Bromobenzene,neutral,,curated nominal neutral form; near physiological pH
+Furan,neutral,,curated nominal neutral form; near physiological pH
+Thiophene,neutral,,curated nominal neutral form; near physiological pH
+Pyrrole,neutral,,curated nominal neutral form; near physiological pH
+Indole,neutral,,curated nominal neutral form; near physiological pH
+2-Hydroxybenzaldehyde,unknown,,no unique database match or override
+3-Hydroxybenzaldehyde,unknown,,no unique database match or override
+4-Hydroxybenzaldehyde,unknown,,no unique database match or override
+Methyl salicylate,unknown,,no unique database match or override
+Methyl 4-hydroxybenzoate,unknown,,no unique database match or override

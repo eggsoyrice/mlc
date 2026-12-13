@@ -1,0 +1,75 @@
+model,ligand,completed,required,ready,family
+flexible,"1,3-Propanediol",16,16,True,Polyols
+flexible,"1,4-Butanediol",16,16,True,Polyols
+flexible,"1,4-Dioxane",16,16,True,Ethers
+flexible,1-Butanol,16,16,True,Alcohols
+flexible,1-Hexanol,16,16,True,Alcohols
+flexible,1-Pentanol,16,16,True,Alcohols
+flexible,1-Propanol,16,16,True,Alcohols
+flexible,2-Butanone,16,16,True,Carbonyls
+flexible,2-Hydroxybenzaldehyde,16,16,True,Intramolecular H-bond probes
+flexible,2-Propanol,16,16,True,Alcohols
+flexible,2-Pyrrolidone,16,16,True,Amides
+flexible,3-Hydroxybenzaldehyde,16,16,True,Intramolecular H-bond probes
+flexible,4-Hydroxybenzaldehyde,16,16,True,Intramolecular H-bond probes
+flexible,Acetaldehyde,16,16,True,Carbonyls
+flexible,Acetamide,16,16,True,Amides
+flexible,Acetic acid,16,16,True,Carboxylic acids
+flexible,Acetone,16,16,True,Carbonyls
+flexible,Acetonitrile,16,16,True,Nitriles
+flexible,Aniline,16,16,True,Aromatic substitutions
+flexible,Anisole,16,16,True,Aromatic substitutions
+flexible,Benzaldehyde,16,16,True,Carbonyls
+flexible,Benzamide,16,16,True,Amides
+flexible,Benzene,16,16,True,Aromatic substitutions
+flexible,Benzoic acid,16,16,True,Carboxylic acids
+flexible,Benzonitrile,16,16,True,Nitriles
+flexible,Benzyl alcohol,16,16,True,Aromatic substitutions
+flexible,Bromobenzene,16,16,True,Halogen substitutions
+flexible,Butane,16,16,True,Hydrocarbons
+flexible,Butyric acid,16,16,True,Carboxylic acids
+flexible,Catechol,16,16,True,Aromatic substitutions
+flexible,Chlorobenzene,16,16,True,Halogen substitutions
+flexible,Cyclohexane,16,16,True,Hydrocarbons
+flexible,Cyclohexanone,16,16,True,Carbonyls
+flexible,Diethyl ether,16,16,True,Ethers
+flexible,Diethylamine,16,16,True,Amines
+flexible,Dimethyl ether,16,16,True,Ethers
+flexible,Dimethyl sulfide,16,16,True,Sulfur compounds
+flexible,Dimethyl sulfoxide,16,16,True,Sulfur compounds
+flexible,Ethanethiol,16,16,True,Sulfur compounds
+flexible,Ethanol,16,16,True,Alcohols
+flexible,Ethyl acetate,16,16,True,Esters
+flexible,Ethylamine,16,16,True,Amines
+flexible,Ethylbenzene,16,16,True,Aromatic substitutions
+flexible,Ethylene glycol,16,16,True,Polyols
+flexible,Fluorobenzene,16,16,True,Halogen substitutions
+flexible,Furan,16,16,True,Heteroaromatics
+flexible,Glycerol,16,16,True,Polyols
+flexible,Heptane,16,16,True,Hydrocarbons
+flexible,Hexane,16,16,True,Hydrocarbons
+flexible,Indole,16,16,True,Heteroaromatics
+flexible,Methanol,16,16,True,Alcohols
+flexible,Methyl 4-hydroxybenzoate,16,16,True,Intramolecular H-bond probes
+flexible,Methyl acetate,16,16,True,Esters
+flexible,Methyl benzoate,16,16,True,Esters
+flexible,Methyl propionate,16,16,True,Esters
+flexible,Methyl salicylate,16,16,True,Intramolecular H-bond probes
+flexible,"N,N-Dimethylacetamide",16,16,True,Amides
+flexible,"N,N-Dimethylformamide",16,16,True,Amides
+flexible,N-Methylacetamide,16,16,True,Amides
+flexible,Octane,16,16,True,Hydrocarbons
+flexible,Octanol,16,16,True,Alcohols
+flexible,Pentane,16,16,True,Hydrocarbons
+flexible,Phenol,16,16,True,Aromatic substitutions
+flexible,Piperidine,16,16,True,Amines
+flexible,Propionic acid,16,16,True,Carboxylic acids
+flexible,Propionitrile,16,16,True,Nitriles
+flexible,Propylene glycol,16,16,True,Polyols
+flexible,Pyridine,16,16,True,Amines
+flexible,Pyrrole,16,16,True,Heteroaromatics
+flexible,Sulfolane,16,16,True,Sulfur compounds
+flexible,Tetrahydrofuran,16,16,True,Ethers
+flexible,Thiophene,16,16,True,Heteroaromatics
+flexible,Toluene,16,16,True,Aromatic substitutions
+flexible,Triethylamine,16,16,True,Amines

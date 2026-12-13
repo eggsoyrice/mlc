@@ -1,0 +1,75 @@
+family,ligand,SMILES,ionization,MW,RotB,TPSA,HBD,HBA
+Hydrocarbons,Butane,CCCC,neutral,58.123999999999995,1,0.0,0,0
+Hydrocarbons,Pentane,CCCCC,neutral,72.151,2,0.0,0,0
+Hydrocarbons,Hexane,CCCCCC,neutral,86.178,3,0.0,0,0
+Hydrocarbons,Heptane,CCCCCCC,neutral,100.205,4,0.0,0,0
+Hydrocarbons,Octane,CCCCCCCC,neutral,114.232,5,0.0,0,0
+Hydrocarbons,Cyclohexane,C1CCCCC1,neutral,84.162,0,0.0,0,0
+Alcohols,Methanol,CO,neutral,32.042,0,20.23,1,1
+Alcohols,Ethanol,CCO,neutral,46.069,0,20.23,1,1
+Alcohols,1-Propanol,CCCO,neutral,60.096,1,20.23,1,1
+Alcohols,2-Propanol,CC(O)C,neutral,60.096000000000004,0,20.23,1,1
+Alcohols,1-Butanol,CCCCO,neutral,74.12299999999999,2,20.23,1,1
+Alcohols,1-Pentanol,CCCCCO,neutral,88.14999999999999,3,20.23,1,1
+Alcohols,1-Hexanol,CCCCCCO,neutral,102.17699999999999,4,20.23,1,1
+Alcohols,Octanol,CCCCCCCCO,neutral,130.23100000000002,6,20.23,1,1
+Polyols,Ethylene glycol,OCCO,neutral,62.068000000000005,1,40.46,2,2
+Polyols,Propylene glycol,CC(O)CO,neutral,76.095,1,40.46,2,2
+Polyols,"1,3-Propanediol",OCCCO,neutral,76.095,2,40.46,2,2
+Polyols,"1,4-Butanediol",OCCCCO,neutral,90.122,3,40.46,2,2
+Polyols,Glycerol,OCC(O)CO,neutral,92.09400000000001,2,60.69,3,3
+Aromatic substitutions,Benzene,c1ccccc1,neutral,78.11399999999999,0,0.0,0,0
+Aromatic substitutions,Toluene,Cc1ccccc1,neutral,92.14099999999999,0,0.0,0,0
+Aromatic substitutions,Ethylbenzene,CCc1ccccc1,neutral,106.16799999999996,1,0.0,0,0
+Aromatic substitutions,Phenol,Oc1ccccc1,acid,94.11299999999999,0,20.23,1,1
+Aromatic substitutions,Anisole,COc1ccccc1,neutral,108.13999999999997,1,9.23,0,1
+Aromatic substitutions,Aniline,Nc1ccccc1,base,93.12899999999999,0,26.02,1,1
+Aromatic substitutions,Benzyl alcohol,OCc1ccccc1,neutral,108.13999999999997,1,20.23,1,1
+Aromatic substitutions,Catechol,Oc1ccccc1O,ambiguous,110.11199999999998,0,40.46,2,2
+Ethers,Dimethyl ether,COC,neutral,46.069,0,9.23,0,1
+Ethers,Diethyl ether,CCOCC,neutral,74.123,2,9.23,0,1
+Ethers,Tetrahydrofuran,C1CCOC1,neutral,72.107,0,9.23,0,1
+Ethers,"1,4-Dioxane",O1CCOCC1,neutral,88.106,0,18.46,0,2
+Carbonyls,Acetaldehyde,CC=O,neutral,44.053,0,17.07,0,1
+Carbonyls,Acetone,CC(=O)C,neutral,58.08,0,17.07,0,1
+Carbonyls,2-Butanone,CCC(=O)C,neutral,72.107,1,17.07,0,1
+Carbonyls,Cyclohexanone,O=C1CCCCC1,neutral,98.14500000000001,0,17.07,0,1
+Carbonyls,Benzaldehyde,O=Cc1ccccc1,neutral,106.12399999999997,1,17.07,0,1
+Esters,Methyl acetate,CC(=O)OC,neutral,74.07900000000001,0,26.3,0,2
+Esters,Ethyl acetate,CC(=O)OCC,neutral,88.10600000000001,1,26.3,0,2
+Esters,Methyl propionate,CCC(=O)OC,neutral,88.106,1,26.3,0,2
+Esters,Methyl benzoate,COC(=O)c1ccccc1,neutral,136.14999999999998,1,26.3,0,2
+Amides,Acetamide,CC(=O)N,neutral,59.068,0,43.09,1,1
+Amides,N-Methylacetamide,CC(=O)NC,neutral,73.095,0,29.1,1,1
+Amides,"N,N-Dimethylacetamide",CC(=O)N(C)C,neutral,87.122,0,20.310000000000002,0,1
+Amides,"N,N-Dimethylformamide",CN(C)C=O,neutral,73.095,1,20.310000000000002,0,1
+Amides,Benzamide,NC(=O)c1ccccc1,neutral,121.13899999999995,1,43.09,1,1
+Amides,2-Pyrrolidone,O=C1CCCN1,neutral,85.10600000000001,0,29.1,1,1
+Nitriles,Acetonitrile,CC#N,neutral,41.053,0,23.79,0,1
+Nitriles,Propionitrile,CCC#N,neutral,55.07999999999999,0,23.79,0,1
+Nitriles,Benzonitrile,N#Cc1ccccc1,neutral,103.12399999999997,0,23.79,0,1
+Carboxylic acids,Acetic acid,CC(=O)O,acid,60.05200000000001,0,37.3,1,1
+Carboxylic acids,Propionic acid,CCC(=O)O,acid,74.079,1,37.3,1,1
+Carboxylic acids,Butyric acid,CCCC(=O)O,acid,88.10599999999998,2,37.3,1,1
+Carboxylic acids,Benzoic acid,O=C(O)c1ccccc1,acid,122.12299999999996,1,37.3,1,1
+Amines,Ethylamine,CCN,base,45.084999999999994,0,26.02,1,1
+Amines,Diethylamine,CCNCC,base,73.139,2,12.03,1,1
+Amines,Triethylamine,CCN(CC)CC,base,101.193,3,3.24,0,1
+Amines,Pyridine,n1ccccc1,base,79.10199999999999,0,12.89,0,1
+Amines,Piperidine,N1CCCCC1,base,85.15,0,12.03,1,1
+Sulfur compounds,Ethanethiol,CCS,acid,62.137,0,0.0,1,1
+Sulfur compounds,Dimethyl sulfide,CSC,neutral,62.137,0,0.0,0,1
+Sulfur compounds,Dimethyl sulfoxide,CS(C)=O,neutral,78.136,0,17.07,0,1
+Sulfur compounds,Sulfolane,O=S1(=O)CCCC1,neutral,120.173,0,34.14,0,2
+Halogen substitutions,Fluorobenzene,Fc1ccccc1,neutral,96.10399999999998,0,0.0,0,0
+Halogen substitutions,Chlorobenzene,Clc1ccccc1,neutral,112.55899999999997,0,0.0,0,0
+Halogen substitutions,Bromobenzene,Brc1ccccc1,neutral,157.01,0,0.0,0,0
+Heteroaromatics,Furan,o1cccc1,neutral,68.075,0,13.14,0,1
+Heteroaromatics,Thiophene,s1cccc1,neutral,84.143,0,0.0,0,1
+Heteroaromatics,Pyrrole,[nH]1cccc1,neutral,67.09100000000001,0,15.79,1,0
+Heteroaromatics,Indole,c1ccc2[nH]ccc2c1,neutral,117.15099999999997,0,15.79,1,0
+Intramolecular H-bond probes,2-Hydroxybenzaldehyde,O=Cc1ccccc1O,acid,122.12299999999996,1,37.3,1,2
+Intramolecular H-bond probes,3-Hydroxybenzaldehyde,O=Cc1cccc(O)c1,acid,122.12299999999996,1,37.3,1,2
+Intramolecular H-bond probes,4-Hydroxybenzaldehyde,O=Cc1ccc(O)cc1,acid,122.12299999999996,1,37.3,1,2
+Intramolecular H-bond probes,Methyl salicylate,COC(=O)c1ccccc1O,acid,152.14899999999997,1,46.53,1,3
+Intramolecular H-bond probes,Methyl 4-hydroxybenzoate,COC(=O)c1ccc(O)cc1,acid,152.149,1,46.53,1,3

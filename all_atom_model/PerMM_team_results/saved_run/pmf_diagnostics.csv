@@ -1,0 +1,75 @@
+model,ligand,WHAM_converged,min_overlap,min_effective_samples,water_delta,symmetry_RMSE,split_core_RMSE,symmetry_mode,family
+flexible,"1,3-Propanediol",True,0.115625,24.411264848946225,,,0.501229945441844,half,Polyols
+flexible,"1,4-Butanediol",True,0.151875,20.94857315646589,,,0.9765655310151256,half,Polyols
+flexible,"1,4-Dioxane",True,0.1825,28.88613336062675,,,0.4767465576692622,half,Ethers
+flexible,1-Butanol,True,0.146875,17.465567870297747,,,0.7735061149798528,half,Alcohols
+flexible,1-Hexanol,True,0.149375,33.27151947107555,,,1.473111343805054,half,Alcohols
+flexible,1-Pentanol,True,0.16,14.748255652526808,,,0.6772471202038253,half,Alcohols
+flexible,1-Propanol,True,0.14187499999999997,24.34909084003924,,,0.8860473867076406,half,Alcohols
+flexible,2-Butanone,True,0.1875,18.268871806744137,,,0.3197298126892073,half,Carbonyls
+flexible,2-Hydroxybenzaldehyde,True,0.09625,17.1321280751801,,,1.0503378755976525,half,Intramolecular H-bond probes
+flexible,2-Propanol,True,0.164375,25.478646004566503,,,0.9114470605568002,half,Alcohols
+flexible,2-Pyrrolidone,True,0.138125,25.00422749001897,,,0.7212180608845665,half,Amides
+flexible,3-Hydroxybenzaldehyde,True,0.08,20.774940841473935,,,0.18781502511432452,half,Intramolecular H-bond probes
+flexible,4-Hydroxybenzaldehyde,True,0.18,17.45946762532903,,,0.6169673524034948,half,Intramolecular H-bond probes
+flexible,Acetaldehyde,True,0.143125,26.655212844707762,,,0.7508170035666302,half,Carbonyls
+flexible,Acetamide,True,0.143125,13.389874782445972,,,1.2523092005225829,half,Amides
+flexible,Acetic acid,True,0.155,19.230508130929678,,,0.6301123256769103,half,Carboxylic acids
+flexible,Acetone,True,0.111875,20.95344270449116,,,0.5856283649509952,half,Carbonyls
+flexible,Acetonitrile,True,0.1725,15.906398688685307,,,0.5541176507563336,half,Nitriles
+flexible,Aniline,True,0.116875,21.62744740481552,,,0.4091149295890948,half,Aromatic substitutions
+flexible,Anisole,True,0.151875,19.661636607531428,,,0.9281969595499444,half,Aromatic substitutions
+flexible,Benzaldehyde,True,0.106875,19.80960697185155,,,0.49851459390111447,half,Carbonyls
+flexible,Benzamide,True,0.125,10.611601660845244,,,0.39120069693103054,half,Amides
+flexible,Benzene,True,0.061875,32.420789489929085,,,0.29754518296777477,half,Aromatic substitutions
+flexible,Benzoic acid,True,0.07750000000000001,36.606984614942206,,,0.309456738808857,half,Carboxylic acids
+flexible,Benzonitrile,True,0.11,19.706485829180792,,,0.3835108568101675,half,Nitriles
+flexible,Benzyl alcohol,True,0.12625,19.57215332078183,,,1.055779504225818,half,Aromatic substitutions
+flexible,Bromobenzene,True,0.019375,31.868385793303425,,,0.8458481999669119,half,Halogen substitutions
+flexible,Butane,True,0.139375,19.697645728857445,,,0.37538754677191666,half,Hydrocarbons
+flexible,Butyric acid,True,0.149375,20.532647633099742,,,0.23424102016159792,half,Carboxylic acids
+flexible,Catechol,True,0.083125,29.967333618276392,,,0.30265026203958467,half,Aromatic substitutions
+flexible,Chlorobenzene,True,0.0875,23.67302277910956,,,0.29293918525060425,half,Halogen substitutions
+flexible,Cyclohexane,True,0.09875,35.83579745651734,,,0.3040182497077797,half,Hydrocarbons
+flexible,Cyclohexanone,True,0.1525,25.337639416831742,,,0.30382246546953634,half,Carbonyls
+flexible,Diethyl ether,True,0.13125,23.707063131918655,,,0.26346354493608976,half,Ethers
+flexible,Diethylamine,True,0.13,19.496891381590686,,,0.9309672886985433,half,Amines
+flexible,Dimethyl ether,True,0.138125,38.25890079365263,,,0.35569451578402655,half,Ethers
+flexible,Dimethyl sulfide,True,0.179375,22.468407309867576,,,0.4156255489044592,half,Sulfur compounds
+flexible,Dimethyl sulfoxide,True,0.11624999999999999,20.469209913755005,,,0.4572187615256035,half,Sulfur compounds
+flexible,Ethanethiol,True,0.14,21.126219401870866,,,0.9209596311369829,half,Sulfur compounds
+flexible,Ethanol,True,0.141875,19.68570993633747,,,0.2588448741894743,half,Alcohols
+flexible,Ethyl acetate,True,0.16312500000000002,15.40837711861706,,,0.29838535590001036,half,Esters
+flexible,Ethylamine,True,0.10750000000000001,25.764745234283154,,,0.5193375831512621,half,Amines
+flexible,Ethylbenzene,True,0.038125,18.65588437469119,,,0.22829530051744257,half,Aromatic substitutions
+flexible,Ethylene glycol,True,0.0875,19.335969835632845,,,0.19036995439471444,half,Polyols
+flexible,Fluorobenzene,True,0.141875,28.136204982746065,,,0.2762518550403291,half,Halogen substitutions
+flexible,Furan,True,0.119375,29.11098603573747,,,0.47411913868076794,half,Heteroaromatics
+flexible,Glycerol,True,0.0325,24.615350898727876,,,,half,Polyols
+flexible,Heptane,True,0.09875,18.68967053901253,,,1.3733486485816,half,Hydrocarbons
+flexible,Hexane,True,0.086875,17.79868879465174,,,1.3544767485943978,half,Hydrocarbons
+flexible,Indole,True,0.1175,17.20193036217971,,,0.15618595705583238,half,Heteroaromatics
+flexible,Methanol,True,0.18062499999999998,22.949912649314648,,,1.9727375643855822,half,Alcohols
+flexible,Methyl 4-hydroxybenzoate,True,0.15875,25.109719906337368,,,1.2448863467598672,half,Intramolecular H-bond probes
+flexible,Methyl acetate,True,0.15875,26.56257704783173,,,0.4396125419482398,half,Esters
+flexible,Methyl benzoate,True,0.115,13.356424422467583,,,0.6483037730933568,half,Esters
+flexible,Methyl propionate,True,0.16375,25.16422257611042,,,0.8992943645779087,half,Esters
+flexible,Methyl salicylate,True,0.131875,25.08857909258706,,,0.7210753436940459,half,Intramolecular H-bond probes
+flexible,"N,N-Dimethylacetamide",True,0.186875,39.31844995464912,,,0.5959773073273714,half,Amides
+flexible,"N,N-Dimethylformamide",True,0.153125,24.15269835232302,,,0.18772931923892988,half,Amides
+flexible,N-Methylacetamide,True,0.146875,25.713800999077392,,,0.6034645087563381,half,Amides
+flexible,Octane,True,0.03125,25.810612708007433,,,0.2840803488917847,half,Hydrocarbons
+flexible,Octanol,True,0.12312500000000001,13.619251828667739,,,0.8220648394332284,half,Alcohols
+flexible,Pentane,True,0.051250000000000004,32.182643789597805,,,0.7618484939735376,half,Hydrocarbons
+flexible,Phenol,True,0.144375,20.14356413420733,,,0.2903452316120776,half,Aromatic substitutions
+flexible,Piperidine,True,0.169375,10.82734278305569,,,0.3848030064880788,half,Amines
+flexible,Propionic acid,True,0.159375,13.657217540944503,,,0.640495163892157,half,Carboxylic acids
+flexible,Propionitrile,True,0.166875,24.625950904950464,,,0.32608792368918715,half,Nitriles
+flexible,Propylene glycol,True,0.164375,12.970473472283874,,,0.46129380199796366,half,Polyols
+flexible,Pyridine,True,0.09812499999999999,40.0440156674774,,,0.28755111356038954,half,Amines
+flexible,Pyrrole,True,0.08812500000000001,31.743854618988316,,,1.400745868618,half,Heteroaromatics
+flexible,Sulfolane,True,0.1125,38.95451110529312,,,0.24203290775794434,half,Sulfur compounds
+flexible,Tetrahydrofuran,True,0.18875,45.27987817073728,,,0.7853813594264976,half,Ethers
+flexible,Thiophene,True,0.14,23.869554210800253,,,0.39033834182878163,half,Heteroaromatics
+flexible,Toluene,True,0.08687500000000001,14.903299234308136,,,1.6478198119088991,half,Aromatic substitutions
+flexible,Triethylamine,True,0.16125,17.77136691829817,,,0.8526426682032843,half,Amines
