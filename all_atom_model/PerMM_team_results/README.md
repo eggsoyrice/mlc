@@ -1,212 +1,163 @@
-# Flexible Monte Carlo membrane permeability — team results
+# Implicit Membrane Simulations and Permeability Prediction
 
-## Scope and purpose
-This is the all-atom implicit-membrane arm of the Modeling Living Cell ligand diffusion project. The functional-group panel contains 74 structures across 15 families (hydrocarbons, alcohols, polyols, aromatic substitutions, ethers, carbonyls, esters, amides, nitriles, acids, amines, sulfur compounds, halogen substitutions, heteroaromatics, and intramolecular H-bond probes). It tests chemical trends and the effect of molecular flexibility; it is not a fitted fragment model or a set of 74 experimental measurements. The simulation uses neutral molecular forms, including neutral forms of ionizable molecules. The membrane is an implicit symmetric DOPC bilayer, not the team's explicit coarse-grained bead bilayer. Do not equate their energy units or parameters without calibration.
+Modeling Living Cell — Fall 2026
 
-## Physical model
-For molecular coordinates R, the unbiased effective energy (kcal/mol) is E_total = E_MMFF94(R) + G_hydration_water(R) + DeltaG_PerMM(R). RDKit provides MMFF94 mechanics. PyPermm (based on the Lomize anisotropic solvation model) provides depth-dependent water-to-membrane transfer energies using atomic solvent-accessible areas, preferential solvation, dipolar electrostatics and intramolecular H-bond corrections. The aqueous hydration term is an OBC2-like GBSA approximation using MMFF94 charges when HYDRATION='obc2'; its combination with MMFF94 and PerMM is not jointly fitted or validated. HYDRATION='none' removes that term. PyPermm supplies a transfer energy, not absolute hydration.
+This project models passive molecular permeation across an implicit DOPC lipid bilayer. Flexible, all-atom Monte Carlo (MC) simulations are used to estimate membrane free energy profiles and permeability. A physics-informed ridge regression model then predicts permeability from molecular structure and reference-derived energetic features, without requiring a new membrane simulation for every target molecule.
 
-Equilibrium umbrella Monte Carlo samples rotation, translation along the membrane normal, torsion and Cartesian relaxation. For window center z_k, the bias is 0.5*k*(z-z_k)^2. WHAM removes these biases and reconstructs G(z) = -RT ln p(z) + constant. The ligand depth is the engine's heavy-atom geometric-center reference; z=0 is the membrane midplane; distances are in angstroms. The reference is the mean sampled bulk-water PMF over |z|=32–38 Å (one folded side in half mode). Negative G favors the membrane relative to water; positive G is unfavorable. A PMF is an equilibrium free-energy profile, not a single interaction energy or a physical-time trajectory.
+## Repository structure
 
-Symmetry mode 'half' uses negative umbrella centers including zero and folds signed depths with the two-sign umbrella bias in WHAM; it reflects the reconstructed PMF to positive z. 'pooled' samples both sides then folds; 'full' samples both independently. Reflected points are not independent measurements. Half-mode symmetry is imposed, not evidence of convergence. Default design: T=298 K, hydrophobic thickness parameter DMEMBR=30 Å, 5 Å window spacing, k=0.15 kcal/mol/Å², 2 replicas, 5,000 steps per chain, 1,000 burn-in, thin every 5, 512 ASA points. These are intended defaults; use the actual-run metadata appended by the exporter rather than assuming they were used.
-
-The BLM permeability prediction uses the published PerMM empirical calibration:
-
-    log10(P / (cm/s)) = 3.669 - 1.063*log10(ASA_ref * sum_{z=-15,-14,...,+16} exp(G(z)/(RT)))
-
-Here ASA_ref is in Å², G in kcal/mol, the numerical depth grid uses 1 Å spacing, R=0.001987204 kcal/mol/K. The asymmetric integer bounds reproduce the package convention; a trapezoidal integral over [-15,15] Å is retained as a sensitivity check. This is an empirical diffusion scaling, not a measured diffusion coefficient or direct kinetic rate from MC. Applying the calibration to an equilibrium PMF is a modeling assumption. Higher logP_BLM means higher predicted permeability. Do not confuse this with octanol/water cLogP.
-
-## CSV structure: PerMM_team_results.csv
-One row per ligand, model and sampled/reconstructed depth bin. Molecule-level values repeat across the depth rows. For molecule-level statistics first drop duplicates by (ligand, model); do not count depth bins as independent molecules. A ligand without a reconstructed PMF receives a single row with blank z and PMF, if it was in the run's inputs. Missing values are blank, not zero. Use finite PMF values only for plots, and do not interpolate across missing bins. The dataset contains predictions, not automatically experimentally validated values.
-
-| Column(s) | Meaning / units |
-|---|---|
-| ligand, model, family | Molecule name, flexible or rigid MC model, curated chemical family (Other if not in catalog). Unspecified model means no scheduled model was found. |
-| SMILES, ionization | Actual input SMILES when available; catalog ionization label describes potential acid/base behavior, not simulated charge. |
-| MW, cLogP, RotB, TPSA, HBD, HBA | RDKit molecular weight (Da), calculated octanol/water log partition coefficient (dimensionless), rotatable-bond count, topological polar surface area (Å²), H-bond donor and acceptor counts. |
-| atoms, mc_torsions, conformers, ASA | Prepared ligand atom count including H, MC torsions, eligible conformers, initial ASA (Å²), if available. |
-| z, PMF | Signed depth (Å), WHAM free energy relative to bulk water (kcal/mol). Negative depth is one leaflet. |
-| PyPermm_energy_interp, matched_PyPermm_energy_interp | Original or matched-center optimized PyPermm transfer-energy profile (kcal/mol), linearly interpolated onto the MC depth grid within its available range. Original reference depth can differ; these are not MC PMFs. |
-| ASA_reference | Reference accessible surface area used by the permeability formula (Å²). |
-| logP_BLM, P_cm_s | Intrinsic neutral-form predicted log10 permeability (cm/s) and linear permeability (cm/s). |
-| logP_trapezoid | Sensitivity estimate using the alternative integration convention. |
-| PyPermm_logP_BLM, delta_logP, matched_center_logP | Local PyPermm baseline, MC minus local baseline, and optional matched-center baseline (log10 cm/s). |
-| Experimental_logP, Experimental_SD, n_measurements, lipid_compositions | Matched experimental neutral BLM mean log10 permeability, SD across measurements, count, and membrane compositions, where available. Not all compounds have measurements. |
-| PerMM_logP, PerMM_error, MC_error, Improvement | Original database prediction and signed errors versus experiment; Improvement = absolute database error minus absolute MC error. Positive means MC is closer to experiment. |
-| molecule_id, pubchem | Database/PubChem identifiers for experimental matches if present. |
-| kind, pKa, source | Protonation classification, aqueous pKa and source; unknown means no supported correction. |
-| neutral_fraction_pH_*, logP_apparent_pH_*, PyPermm_logP_apparent_pH_* | Optional pH-dependent predictions assuming monoprotic equilibrium and negligible charged-state permeability; suffix is the pH value. No charged-state MC or dynamic protonation is modeled. |
-| completed, required, ready | Completed and scheduled umbrella chains; ready means all required chains are present, not that sampling has converged. |
-| WHAM_converged, min_overlap, min_effective_samples, split_core_RMSE | WHAM numerical convergence, minimum adjacent-window histogram overlap, minimum autocorrelation-adjusted effective sample count per chain, first/second-half core PMF RMSE (kcal/mol). |
-| water_delta, symmetry_RMSE | Independent bulk-water offset and leaflet asymmetry (kcal/mol), unavailable in half mode. |
-| symmetry_mode, rigid_geometry, quality, failure_reason, result_status | Run symmetry, whether geometry was held rigid, engine quality flags, recorded failures and export completion status. |
-
-## Recommended analysis
-1. Use finite PMF rows to plot energy vs depth, grouped by ligand and model; color by family. For half-mode profiles use one leaflet for independent-depth analysis.
-2. Use one row per ligand/model with finite logP_BLM for permeability vs cLogP, MW, TPSA, HBD/HBA and RotB. Compare MC and local PyPermm on identical molecules. Control for hydrophobicity before interpreting size correlations.
-3. Inspect quality flags, overlap, effective samples and split-core RMSE before using numerical values. Practical screening targets: overlap >=0.10, minimum ESS >=30, split-core RMSE <=0.5 kcal/mol. These are heuristic, not proof of equilibrium. The engine flags some failures at looser thresholds; half-mode's symmetry note is informational.
-4. Compare to experimental values only on matched molecules with comparable neutral-form BLM conditions; mixed experimental lipid compositions and database training overlap limit claims of independent validation. Database baseline and locally computed PyPermm baseline are different quantities. A strong descriptor correlation or agreement with PyPermm does not establish experimental accuracy.
-5. When comparing with a coarse-grained solute model, use the same observable and water reference. The atomistic PMF may be used as a target for coarse-grained transfer energetics, but it is not directly a bead–lipid pair potential. A PMF is not a diffusion coefficient, and MC iterations do not have physical time units.
-
-## Provenance and reproducibility
-Engine: PerMM_07_symmetry_study / permm_mc.py (checkpoint revision v5.2). The original saved-run folder contains settings.json, original native-grid baseline curves, diagnostics, experimental measurement rows and other tables. The share CSV is an analysis convenience, not a replacement for raw checkpoints or original measurement records. Preserve that folder and the engine/notebook separately if reproducing results is needed. Any movies show sampled configurations from umbrella windows, not physical-time translocation trajectories.
-
-Reference method: Lomize et al., Anisotropic solvent model of the lipid bilayer (Parts 1 and 2); Physics-Based Method for Modeling Passive Membrane Permeability and Translocation Pathways of Bioactive Molecules; PerMM web tool/database (https://biomembhub.org/permm); PyPermm implementation (https://github.com/rowansci/pypermm).
-
-## Actual exported run (automatically generated)
-
-- CSV rows: 14800
-- Unique ligands: 74
-- Ligand/model pairs: 74
-- Status counts by ligand/model: {'permeability_available': 74}
-
-```json
-{
-  "revision": "v5.2",
-  "versions": {
-    "pypermm": "0.0.4",
-    "rdkit": "2025.09.6",
-    "numpy": "2.1.3"
-  },
-  "centers": [
-    -35.0,
-    -30.0,
-    -25.0,
-    -20.0,
-    -15.0,
-    -10.0,
-    -5.0,
-    0.0
-  ],
-  "umbrella": {
-    "n_steps": 5000,
-    "burn": 1000,
-    "thin": 5,
-    "n_asa_points": 512,
-    "asa_method": "fast",
-    "hydration": "obc2",
-    "rotation_deg": 45,
-    "torsion_deg": 45,
-    "cartesian_A": 0.04,
-    "translation_A": 1.0,
-    "p_rotate": 0.3,
-    "p_torsion": 0.3,
-    "p_cartesian": 0.15,
-    "p_translate": 0.25,
-    "T_start": 900.0,
-    "T_end": 150.0
-  },
-  "anneal": {
-    "n_steps": 1000,
-    "burn": 0,
-    "thin": 50,
-    "n_asa_points": 512,
-    "asa_method": "fast",
-    "hydration": "obc2",
-    "rotation_deg": 40.0,
-    "torsion_deg": 40.0,
-    "cartesian_A": 0.04,
-    "translation_A": 1.0,
-    "p_rotate": 0.3,
-    "p_torsion": 0.3,
-    "p_cartesian": 0.15,
-    "p_translate": 0.25,
-    "T_start": 900.0,
-    "T_end": 150.0
-  },
-  "new_chains": 1184,
-  "cached_chains": 0,
-  "settings": {
-    "PRESET": "custom",
-    "LIGAND_SOURCE": "functional",
-    "SYMMETRY_MODE": "half",
-    "T": 298.0,
-    "DMEMBR": 30.0,
-    "HYDRATION": "obc2",
-    "ASA_METHOD": "fast",
-    "SEED": 2026,
-    "seed": 42,
-    "n_confs": 8,
-    "CUSTOM_K_UMB": 0.15,
-    "CUSTOM_WINDOW_SPACING": 5.0,
-    "CUSTOM_REPLICAS": 2,
-    "RUN_ANNEAL": false,
-    "RUN_BASELINE": true,
-    "RUN_MATCHED_BASELINE": false,
-    "RUN_FLEXIBLE": true,
-    "RIGID_CONTROL": false,
-    "AUTO_RIGID_NO_TORSIONS": false,
-    "TARGET_PH": [
-      5.0,
-      6.5,
-      7.4
-    ],
-    "USE_DATABASE_SINGLE_PKA": false,
-    "PKA_OVERRIDES": {},
-    "BLM_ID": 1,
-    "ALLOWED_LIPIDS": null,
-    "INCLUDE_IONIZABLE_NEUTRAL_FORMS": true
-  },
-  "scheduled_replicas_per_window": [
-    2.0
-  ]
-}
+```text
+Final_implicit_memb_code/
+├── README.md
+├── PerMM_implicit_membrane_sim.ipynb
+├── PerMM_Ridge_regression.ipynb
+├── permm_mc.py
+├── functional_group_library.csv
+├── molport_panel_100.csv
+├── saved_sims/
+│   ├── panel_with_split.csv
+│   ├── reference_library.csv
+│   ├── reference_pmf.csv
+│   ├── reference_permeability.csv
+│   ├── molport_pmf.csv
+│   └── molport_permeability.csv
+└── ridge_results/
 ```
 
-## Code and reproduction instructions
+- `PerMM_implicit_membrane_sim.ipynb`: original implicit-membrane simulation workflow and analysis.
+- `permm_mc.py`: reusable MC simulation engine.
+- `PerMM_Ridge_regression.ipynb`: saved-data analysis, reference-energy mapping, ridge regression, and optional simulation configurations.
+- `functional_group_library.csv`: original 74 reference molecules.
+- `molport_panel_100.csv`: 100 target molecular structures.
+- `saved_sims/`: consolidated simulation results for the expanded 84-reference library and 100 targets, including the fixed train/test split.
+- `ridge_results/`: generated figures, predictions, metrics and fitted models.
 
-The accompanying notebooks and Python modules contain
-the actual implementation used for this project.
+## Installation
 
-### Main files
+Create a Python environment with the required analysis packages. For example:
 
-- PerMM_07_symmetry_study.ipynb: main simulation and analysis notebook.
-- permm_mc.py: molecular preparation, energy evaluation,
-  Monte Carlo sampling, WHAM, permeability and checkpointing.
-- functional_group_library.csv: curated 74-molecule library.
-- permm_movie.py: benzene simulation visualization.
-- permm_movie_flexible.py: general molecular visualization.
-- export_permm_team.py: consolidated results exporter.
-- saved_run/: original simulation tables and settings.json.
+```bash
+conda create -n permm python=3.11 -y
+conda activate permm
+python -m pip install numpy pandas scipy matplotlib rdkit scikit-learn joblib jupyter
+```
 
-Movie modules and other optional files are included if available.
+For the original simulation workflow, also install PyPermm and tqdm:
 
-### Dependencies
+```bash
+python -m pip install pypermm==0.0.4 tqdm
+```
 
-Python packages:
-numpy, pandas, scipy, matplotlib, rdkit, tqdm,
-pypermm==0.0.4, requests, jupyter, imageio-ffmpeg.
+These are suggested setup commands, not a fully pinned recreation of the original environment. The ridge notebook records key package versions in `ridge_results/manifest.json`.
 
-### Analyze existing results without rerunning simulations
+## Running the notebooks
 
-Open PerMM_07_symmetry_study.ipynb and change the settings to:
+Start Jupyter from the project directory:
 
-    RUN_SIMULATION = False
-    SAVED_RUN = Path("saved_run")
+```bash
+jupyter notebook
+```
 
-Run the notebook cells. This loads the existing simulation
-results instead of performing new Monte Carlo simulations.
+### Reproduce the saved-data analysis (recommended)
 
-### Run new simulations
+1. Open `PerMM_Ridge_regression.ipynb`.
+2. Keep `RUN_STAGE = None` to disable MC simulations.
+3. Keep `REPRESENTATION = "auto"` to reproduce the original training-only selection of the reference representation. The selected representation is recorded in the output manifest; it can also be specified explicitly for subsequent runs.
+4. Run all cells. The notebook loads the six CSV files from `saved_sims/` and writes results to `ridge_results/`.
 
-Set RUN_SIMULATION = True and modify the settings dictionary.
+### Run the simulations (optional)
 
-All physical calculations are implemented in permm_mc.py.
-The notebook controls molecular selection, sampling settings,
-runtime limits, symmetry modes and visualization.
+`PerMM_implicit_membrane_sim.ipynb` documents the original simulation workflow. Inspect its simulation and saved-run settings before running it; the original saved-run directory may be required for some of its analysis cells. It is not necessary for reproducing the ridge analysis.
 
-Use saved_run/settings.json to inspect the actual settings
-of the exported simulation.
+The ridge notebook also contains optional simulation stages for the reference library, target library and sampling repairs. Set `RUN_STAGE` to the appropriate stage only when generating new simulations. These stages write separate raw outputs and checkpoints; they do not automatically replace the consolidated CSV files. Exact reconstruction of the original runs requires the original run settings, repair selections and postprocessing.
 
-Raw MC checkpoints are not included in this archive.
-New simulations may therefore need to start from scratch.
+## 1. Implicit membrane model
 
-### Instructions for AI-assisted analysis
+The membrane is represented as a depth-dependent solvent environment rather than explicit lipid and water molecules. The effective molecular energy is
 
-Read this README before analyzing the CSV or source code.
-Distinguish simulated predictions from experimental data.
-Do not interpret MC iterations as physical time.
-Do not treat reflected PMF points as independent samples.
-Inspect convergence diagnostics before drawing conclusions.
-Use the actual saved settings rather than notebook defaults
-when describing completed simulations.
+$$
+E(\mathbf R)=E_{\mathrm{MMFF94}}(\mathbf R)+G_{\mathrm{hydration}}(\mathbf R)+\Delta G_{\mathrm{PerMM}}(\mathbf R).
+$$
+
+- RDKit MMFF94 describes intramolecular interactions.
+- An OBC2-like GBSA term approximates hydration in water.
+- PerMM describes water-to-membrane transfer energetics using depth-dependent solvation properties, atomic surface areas and electrostatic contributions.
+
+The model uses a symmetric DOPC membrane, a 30 Å hydrophobic thickness parameter and a temperature of 298 K. Umbrella MC samples molecular translation, rotation and internal conformational changes. WHAM removes the umbrella bias to reconstruct the potential of mean force (PMF), relative to bulk water. Half-membrane sampling exploits bilayer symmetry; the reflected leaflet is not an independent measurement.
+
+## 2. Permeability calculation
+
+The inhomogeneous solubility–diffusion model relates permeability to the membrane resistance:
+
+$$
+P_m^{-1}=\int \frac{\exp[G(z)/(RT)]}{D(z)}\,dz.
+$$
+
+Using the PerMM surface-area-dependent diffusion approximation and empirical black lipid membrane (BLM) calibration, the implemented prediction is
+
+$$
+\log_{10}P_{\mathrm{BLM}}=3.669-1.063\log_{10}\left[A_{\mathrm{ref}}\sum_z\exp\left(\frac{G(z)}{RT}\right)\right].
+$$
+
+The discrete sum uses depths from −15 to +16 Å in 1 Å increments. Permeability is expressed in cm/s; PMFs are in kcal/mol. These values are model-derived predictions for neutral molecular forms, not experimentally measured permeability or physical-time MC diffusion rates.
+
+## 3. Molecular datasets
+
+| Dataset | Molecules | Purpose |
+|---|---:|---|
+| Reference library | 84 | Learn chemical environment–energy relationships (74 original + 10 additional molecules) |
+| MolPort training | 75 | Train permeability models |
+| MolPort test | 25 | Evaluate on held-out molecular scaffolds |
+
+The MolPort panel contains 50 purchased and 50 randomly selected catalog structures from the eligible structure pool. The original scaffold-separated split is preserved in `panel_with_split.csv`.
+
+The PMF tables contain one row per molecule, model and membrane depth. Permeability tables contain one row per molecule/model. The analysis uses the flexible MC results. Interpolated PMF bins for urea and `MOLPORT-000-901-250` are provisional; incomplete reference profiles and exact target/reference structural duplicates are excluded from energy-map fitting.
+
+## 4. Structure-based prediction
+
+The reference mapping compares exact functional-group counts with local Morgan-fingerprint Tanimoto similarity representations (radii 1 and 2). Ridge regression learns depth-dependent energy coefficients jointly from the usable reference PMFs. The original representation-selection procedure uses Random Forest cross-validation on the MolPort training set only; the final permeability predictors are ridge regressions.
+
+The final combined model uses nine features:
+
+| Physicochemical features (7) | Reference-derived energy features (2) |
+|---|---|
+| Log Labute surface area | Log Boltzmann resistance sum |
+| Calculated octanol–water logP | Minimum estimated PMF |
+| TPSA / Labute surface area | |
+| Hydrogen-bond donor / heavy-atom count | |
+| Hydrogen-bond acceptor / heavy-atom count | |
+| Rotatable bond / heavy-atom count | |
+| Fraction of sp³ carbons | |
+
+Three ridge models compare properties alone, reference energetics alone, and their combination. Features are standardized using training data, and the ridge regularization parameter is selected by scaffold-grouped cross-validation. The target molecule's simulated PMF is not used as a prediction feature.
+
+## 5. Results and outputs
+
+The regression notebook generates:
+
+- Representative reference PMFs, all 100 target PMFs and molecular-property plots.
+- Three-panel predicted-versus-simulated permeability plots.
+- `metrics.csv`: training, cross-validation and test metrics.
+- `representation_selection.csv`: reference representation comparison.
+- `features.csv`, `predictions.csv`, `estimated_PMFs.csv`: analysis tables.
+- `ridge_models.joblib`: fitted regression models and reference mapping (only load trusted joblib files).
+- `manifest.json`: selected representation, molecular splits, exclusions, provisional labels and software versions.
+
+Refer to the generated metrics for the results of the current run. The combined nine-feature ridge model achieved an exploratory test R² of 0.545 and grouped CV R² of 0.364 in the earlier development analysis. These values are not independent external validation.
+
+## Limitations
+
+- The models predict simulated neutral-form permeability, not experimental permeability or transport across a bacterial envelope.
+- MC sampling is finite; symmetry and numerical WHAM convergence do not guarantee physical convergence. The consolidated data include repaired and provisionally interpolated profiles.
+- The reference library is small, and its learned whole-molecule energy mapping is approximate rather than a rigorous decomposition into independent functional-group free energies.
+- The final structural descriptors do not explicitly capture 3D conformational geometry or membrane-dependent exposure.
+- The held-out set was repeatedly examined during model development. CV scores are conditional on the selected reference representation; independent validation and larger datasets are needed to establish generalization.
+
+## References
+
+- Lomize et al., *Anisotropic Solvent Model of the Lipid Bilayer*, Parts 1 and 2.
+- *Physics-Based Method for Modeling Passive Membrane Permeability and Translocation Pathways of Bioactive Molecules*.
+- *PerMM: A Web Tool and Database for Analysis of Passive Membrane Permeability and Translocation Pathways of Bioactive Molecules*.
+- [PerMM web tool](https://biomembhub.org/permm)
+- [PyPermm source code](https://github.com/rowansci/pypermm)
+- [RDKit](https://www.rdkit.org/) and [scikit-learn](https://scikit-learn.org/).
